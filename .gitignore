@@ -1,0 +1,13 @@
+# 成品和第三方素材不放進 repo
+*.epub
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.tgz
+data/
+build/
+img/
+raw/
+.DS_Store
+__pycache__/
