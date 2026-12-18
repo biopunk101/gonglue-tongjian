@@ -19,7 +19,12 @@ esc = html.escape(new, quote=False)
 def retitle(name, data):
     s = data.decode('utf-8', 'replace')
     if name == opf:
-        return re.sub(r'(<dc:title[^>]*>)[^<]*', r'\g<1>' + esc, s).encode()
+        s = re.sub(r'(<dc:title[^>]*>)[^<]*', r'\g<1>' + esc, s)
+        if '<dc:creator' in s:
+            s = re.sub(r'(<dc:creator[^>]*>)[^<]*', r'\g<1>攻略手冊', s)
+        else:
+            s = re.sub(r'(<metadata[^>]*>)', r'\1\n    <dc:creator>攻略手冊</dc:creator>', s, count=1)
+        return s.encode()
     if fix and name.endswith(('.xhtml', '.ncx')):
         s = s.replace(html.escape(old, quote=False), esc).replace(old, esc)
         s = re.sub(r'(<title>)[^<]*(\ufffd)[^<]*(</title>)', r'\g<1>' + esc + r'\g<3>', s)
